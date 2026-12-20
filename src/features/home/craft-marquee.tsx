@@ -30,7 +30,7 @@ export function CraftMarquee({
           className={`flex w-max animate-marquee ${paused ? "[animation-play-state:paused]" : ""}`}
         >
           {[...half, ...half].map((craft, index) => (
-            <span key={index} className="flex items-center gap-6 pr-6 text-xl font-medium">
+            <span key={index} className="flex items-center gap-6 pr-6 font-display text-2xl">
               {craft}
               <LogoMark className="size-5" />
             </span>
