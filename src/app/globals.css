@@ -46,8 +46,7 @@
   --color-tint: var(--tint);
   --color-accent: var(--accent);
   --color-danger: var(--danger);
-  --font-sans: var(--font-lora), Georgia, serif;
-  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
   --radius-card: 1rem;
   --shadow-lift: 0 18px 40px -22px rgb(var(--shadow) / 0.35);
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -57,25 +56,15 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  line-height: 1.65;
-  /* Prices and order numbers need figures of equal height, not old-style ones. */
-  font-variant-numeric: lining-nums;
+  line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
-  line-height: 1.15;
-  letter-spacing: -0.005em;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
   text-wrap: balance;
-}
-
-/* Italic needs the extra line height so descenders are not clipped. */
-blockquote {
-  font-family: var(--font-display);
-  font-style: italic;
-  line-height: 1.35;
 }
 
 :focus-visible {

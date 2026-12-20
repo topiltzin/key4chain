@@ -13,13 +13,11 @@ export function MakerSpotlight({ artisan }: { artisan: Artisan }) {
     >
       <Link href={`/artisans/${artisan.slug}`} className="flex h-full flex-col gap-3">
         <Portrait artisan={artisan} sizes="(min-width: 768px) 33vw, 80vw" />
-        <span className="font-display text-xl font-semibold">{artisan.name}</span>
+        <span className="text-xl font-semibold">{artisan.name}</span>
         <span className="text-sm text-muted">
           {artisan.craft}, {artisan.town}
         </span>
-        {artisan.quote && (
-          <span className="font-display text-lg italic text-accent">“{artisan.quote}”</span>
-        )}
+        {artisan.quote && <span className="text-accent">“{artisan.quote}”</span>}
       </Link>
     </SpotlightCard>
   );
