@@ -18,7 +18,7 @@ reasons are in [research.md](research.md).
 **Primary Dependencies**: Next.js App Router (latest stable at setup), Tailwind CSS, Drizzle
 ORM, Better Auth, Stripe SDK, Resend, AWS SDK S3 client and presigner (for R2), Zod
 
-**Storage**: Neon Postgres (EU, Frankfurt); Cloudflare R2 (EU) for images; nothing on Vercel
+**Storage**: Neon Postgres (EU, Frankfurt); Cloudflare R2 for images; nothing on Vercel
 
 **Testing**: Vitest for logic and database integration; Playwright for guest checkout
 

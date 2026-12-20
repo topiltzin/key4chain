@@ -10,8 +10,7 @@ import { createDb, isLocalDatabase } from "./client";
 import { artisans, productImages, products } from "./schema";
 import { sampleArtisans, sampleProducts } from "./seed-data";
 
-// Uploading is only useful when the images also have a public address.
-const useR2 = Boolean(process.env.R2_BUCKET && process.env.NEXT_PUBLIC_IMAGE_BASE_URL);
+const useR2 = Boolean(process.env.R2_BUCKET);
 
 function artFor(slug: string): Art {
   if (slug.includes("bowl")) return "bowl";

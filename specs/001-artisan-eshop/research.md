@@ -79,7 +79,8 @@ general knowledge; confirm library APIs against current docs during implementati
 
 R2 facts were checked against developers.cloudflare.com on 2026-12-19.
 
-- **Decision**: Cloudflare R2, EU jurisdiction bucket, served from a custom domain. The admin's
+- **Decision**: Cloudflare R2 (the owner removed the EU jurisdiction requirement on 2026-12-20),
+  served from a custom domain when one is set, otherwise through the app under `/images/`. The admin's
   browser resizes each photo to 480, 960 and 1600 px wide JPEG and uploads straight to R2 with
   presigned PUT URLs. The server then checks each object's type and size before saving it.
   Pages use a custom image loader, not Vercel image optimization.

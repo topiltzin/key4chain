@@ -1,18 +1,15 @@
 import {
   DeleteObjectCommand,
+  GetObjectCommand,
   HeadObjectCommand,
   PutObjectCommand,
   S3Client,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { env } from "./env";
+import { r2Endpoint } from "./r2-endpoint";
 
 const UPLOAD_URL_SECONDS = 300;
-
-export function r2Endpoint(accountId: string): string {
-  // EU jurisdiction buckets have their own endpoint.
-  return `https://${accountId}.eu.r2.cloudflarestorage.com`;
-}
 
 let shared: S3Client | undefined;
 
@@ -20,7 +17,7 @@ function client(): S3Client {
   const { R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = env("r2");
   shared ??= new S3Client({
     region: "auto",
-    endpoint: r2Endpoint(R2_ACCOUNT_ID),
+    endpoint: r2Endpoint(R2_ACCOUNT_ID, env("r2").R2_URL),
     forcePathStyle: true,
     credentials: { accessKeyId: R2_ACCESS_KEY_ID, secretAccessKey: R2_SECRET_ACCESS_KEY },
     // R2 rejects the SDK's default extra checksums on presigned uploads.
@@ -47,6 +44,17 @@ export async function headObject(name: string): Promise<{ type?: string; size?: 
     return { type: head.ContentType, size: head.ContentLength };
   } catch (error) {
     if (error instanceof Error && error.name === "NotFound") return null;
+    throw error;
+  }
+}
+
+/** The object's bytes, or null when there is no such object. */
+export async function getImage(name: string): Promise<Uint8Array<ArrayBuffer> | null> {
+  try {
+    const found = await client().send(new GetObjectCommand(object(name)));
+    return found.Body ? new Uint8Array(await found.Body.transformToByteArray()) : null;
+  } catch (error) {
+    if (error instanceof Error && error.name === "NoSuchKey") return null;
     throw error;
   }
 }

@@ -29,6 +29,8 @@ npm run dev
 stripe listen --forward-to localhost:3000/api/stripe/webhook
 ```
 
+`npm run images:upload` copies the local images in `public/dev-images/` to your R2 bucket.
+
 The seed adds content clearly marked SAMPLE. Without R2 settings it writes placeholder images to
 `public/dev-images/` (only when `APP_URL` is localhost). Uploading photos in the admin screen needs R2.
 

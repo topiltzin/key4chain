@@ -10,10 +10,10 @@ Vercel runs the app and stores no data or files. Data lives in Neon and images i
 
 ## 2. Cloudflare R2
 
-1. Create a bucket with **EU jurisdiction**. The jurisdiction cannot be changed later.
-2. Connect a custom domain (the domain must be in the same Cloudflare account) and set
-   `NEXT_PUBLIC_IMAGE_BASE_URL` to it, without a trailing slash. Check early that the custom
-   domain works with the EU bucket; Cloudflare's docs do not say. `r2.dev` is for development only.
+1. Create a bucket. For an EU jurisdiction bucket, also set `R2_URL` to its S3 endpoint
+   (`https://<account>.eu.r2.cloudflarestorage.com`); the jurisdiction cannot be changed later.
+2. Optional: connect a custom domain (in the same Cloudflare account) and set
+   `NEXT_PUBLIC_IMAGE_BASE_URL` to it, without a trailing slash. `r2.dev` is for testing only.
 3. Create an R2 API token for this bucket with object read and write.
 4. Add this CORS rule, with your `APP_URL` as origin:
 
@@ -29,6 +29,10 @@ Vercel runs the app and stores no data or files. Data lives in Neon and images i
 
 5. Create a Cloudflare API token limited to **Cache Purge** for that zone
    (`CLOUDFLARE_ZONE_ID`, `CLOUDFLARE_API_TOKEN`).
+
+Until a public address is set, leave `NEXT_PUBLIC_IMAGE_BASE_URL` empty: the site then serves
+images from the private bucket under `/images/`. A deleted image can stay in Vercel's cache for up
+to a day.
 
 ## 3. Stripe
 

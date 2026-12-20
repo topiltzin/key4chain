@@ -7,5 +7,6 @@ export async function removeImage(key: string): Promise<void> {
   const names = IMAGE_WIDTHS.map((width) => imageFile(key, width));
   await Promise.all(names.map((name) => deleteObject(name)));
   const base = env("r2").NEXT_PUBLIC_IMAGE_BASE_URL;
-  await purgeCache(names.map((name) => `${base}/${name}`));
+  // Without a public image address nothing is cached at Cloudflare, so there is nothing to purge.
+  if (base) await purgeCache(names.map((name) => `${base}/${name}`));
 }
