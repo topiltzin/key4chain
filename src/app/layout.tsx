@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Lora, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
+// Baroque headings, and a calmer calligraphic serif for everything that is read at length.
+const display = Playfair_Display({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+});
+const body = Lora({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-lora" });
 
 export const metadata: Metadata = {
   title: { default: "key4chain", template: "%s | key4chain" },
@@ -11,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={outfit.variable}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="flex min-h-[100dvh] flex-col antialiased">{children}</body>
     </html>
   );

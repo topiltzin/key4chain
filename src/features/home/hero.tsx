@@ -41,7 +41,9 @@ export function Hero({ pieces }: { pieces: ProductCardData[] }) {
   return (
     <section className="grid items-center gap-10 md:grid-cols-[6fr_5fr]">
       <div className="flex flex-col items-start gap-6">
-        <h1 className="animate-rise text-5xl font-semibold lg:text-6xl">{text.headline}</h1>
+        <h1 className="animate-rise text-4xl font-semibold sm:text-5xl lg:text-6xl">
+          {text.headline}
+        </h1>
         <p className="animate-rise max-w-md text-lg text-muted [animation-delay:80ms]">
           {text.subtext}
         </p>
