@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* Cobalt blue for actions, warm white ground, terracotta for emphasis. All pairs meet WCAG AA.
+   Shape rule: buttons and chips are pills, cards and inputs share one radius. */
+:root {
+  --background: #fbfaf8;
+  --surface: #ffffff;
+  --foreground: #151b2e;
+  --muted: #535a6e;
+  --line: #e3e1dc;
+  --primary: #1f4690;
+  --primary-hover: #163470;
+  --on-primary: #ffffff;
+  --tint: #edf1fa;
+  --accent: #a3451f;
+  --danger: #a11f1f;
+  --shadow: 30 48 100;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f1320;
+    --surface: #171c2b;
+    --foreground: #eceae5;
+    --muted: #abb0bf;
+    --line: #2b3247;
+    --primary: #92b1ef;
+    --primary-hover: #b0c6f4;
+    --on-primary: #101a33;
+    --tint: #172038;
+    --accent: #f19774;
+    --danger: #ff9d94;
+    --shadow: 0 0 0;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-tint: var(--tint);
+  --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --radius-card: 1rem;
+  --shadow-lift: 0 18px 40px -22px rgb(var(--shadow) / 0.35);
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.1;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Entrances move only; nothing on the first screen starts invisible, so it paints at once. */
+@keyframes rise {
+  from {
+    transform: translateY(18px);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-rise {
+  animation: rise 700ms var(--ease-out-strong) backwards;
+}
+
+@utility animate-pop {
+  animation: pop 220ms var(--ease-out-strong);
+}
+
+@utility animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

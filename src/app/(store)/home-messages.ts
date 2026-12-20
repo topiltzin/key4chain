@@ -1,0 +1,15 @@
+export const home = {
+  headline: "Made by hand. Meet who made it.",
+  subtext: "Keychains, earrings and Talavera from Mexican artisans, shipped within the EU.",
+  shop: "Shop the pieces",
+  meetMakers: "Meet the makers",
+  crafts: "Crafts in the shop",
+  pause: "Pause the moving list",
+  play: "Play the moving list",
+  categories: "Find your piece",
+  featured: "New in the shop",
+  makers: "The people behind the pieces",
+  helpTitle: "You always know who made it",
+  help: "We publish no impact figures we cannot back with records.",
+  helpLink: "How we work with artisans",
+};

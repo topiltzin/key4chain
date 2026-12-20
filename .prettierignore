@@ -1,0 +1,20 @@
+.next
+node_modules
+.pg-dev
+.pg-test
+test-results
+playwright-report
+package-lock.json
+next-env.d.ts
+src/db/migrations
+public
+
+# Spec Kit, agent tooling and planning documents keep their own formatting.
+.specify
+.claude
+.agents
+specs
+AGENTS.md
+
+# Vendored React Bits components
+src/components/bits
